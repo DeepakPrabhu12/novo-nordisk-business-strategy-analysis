@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novo Nordisk — Can It Sustain Its Competitive Advantage?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --blue:    #0066CC;
+  --blue2:   #0052a3;
+  --blue3:   #004080;
+  --blue-lt: #e8f2ff;
+  --blue-md: #cce0ff;
+  --red:     #CC2200;
+  --red-lt:  #fff0ed;
+  --green:   #006633;
+  --green-lt:#e8f5ee;
+  --amber:   #cc7700;
+  --amber-lt:#fff8e8;
+  --ink:     #0a0f1a;
+  --ink2:    #1e2535;
+  --ink3:    #3a4560;
+  --muted:   #6b778d;
+  --muted2:  #9aa3b5;
+  --line:    #e2e6ef;
+  --bg:      #f7f8fc;
+  --white:   #ffffff;
+  --serif:   'Playfair Display', Georgia, serif;
+  --sans:    'Sora', sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+}
+
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--white);
+  border-bottom: 3px solid var(--blue);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hd-left { display:flex; align-items:center; gap:18px; }
+
+.brand-mark {
+  width: 36px; height: 36px;
+  background: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 900;
+  color: white;
+  flex-shrink: 0;
+}
+
+.company-title {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+}
+
+.company-sub {
+  font-size: 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.hd-divider { width:1px; height:32px; background:var(--line); }
+
+.hd-meta {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hd-right { display:flex; align-items:center; gap:20px; }
+
+.course-tag {
+  background: var(--blue-lt);
+  border: 1px solid var(--blue-md);
+  color: var(--blue2);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+}
+
+.verdict-tag {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+  text-align: right;
+}
+
+.verdict-tag strong {
+  display: block;
+  font-size: 10px;
+  font-family: var(--mono);
+  font-style: normal;
+  letter-spacing: 1px;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+
+/* ── NAV ── */
+.nav-strip {
+  background: var(--ink);
+  padding: 0 40px;
+  display: flex;
+  gap: 0;
+  position: sticky;
+  top: 70px;
+  z-index: 99;
+  overflow-x: auto;
+}
+
+.nav-item {
+  padding: 13px 20px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  user-select: none;
+}
+
+.nav-item:hover { color: rgba(255,255,255,0.8); }
+.nav-item.active {
+  color: white;
+  border-bottom-color: var(--blue);
+}
+
+/* ── CONTENT ── */
+.content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 36px 40px 72px;
+}
+
+.tab-page { display:none; }
+.tab-page.active {
+  display: block;
+  animation: slideUp 0.3s ease both;
+}
+
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── HERO SECTION ── */
+.hero {
+  background: var(--blue);
+  padding: 48px 52px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content:'';
+  position:absolute;
+  top:-80px;right:-80px;
+  width:320px;height:320px;
+  border-radius:50%;
+  border: 60px solid rgba(255,255,255,0.06);
+  pointer-events:none;
+}
+
+.hero::after {
+  content:'';
+  position:absolute;
+  bottom:-40px;left:30%;
+  width:200px;height:200px;
+  border-radius:50%;
+  border: 40px solid rgba(255,255,255,0.04);
+  pointer-events:none;
+}
+
+.hero-question {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 900;
+  color: white;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.75;
+  max-width: 620px;
+}
+
+.hero-sub strong { color:white; }
+
+.hero-verdict {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.verdict-short {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-style: italic;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+
+.verdict-long {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: rgba(255,255,255,0.5);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+.verdict-line {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.3;
+}
+
+/* ── SECTION HEADING ── */
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  margin-top: 32px;
+}
+
+.sec-head-num {
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--blue-md);
+  line-height: 1;
+  width: 48px;
+  flex-shrink: 0;
+}
+
+.sec-head-text h2 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.sec-head-text p {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── GRIDS ── */
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.g5 { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.mt16 { margin-top:16px; }
+.mt24 { margin-top:24px; }
+.mt32 { margin-top:32px; }
+
+/* ── WHITE CARD ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 22px 24px;
+  position: relative;
+  transition: box-shadow 0.25s, transform 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 4px 24px rgba(0,102,204,0.08);
+  transform: translateY(-1px);
+}
+
+.card-top {
+  border-top: 3px solid var(--blue);
+}
+
+.card-top-red { border-top: 3px solid var(--red); }
+.card-top-green { border-top: 3px solid var(--green); }
+.card-top-amber { border-top: 3px solid var(--amber); }
+
+/* ── KPI CARDS ── */
+.kpi {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  padding: 20px 22px;
+  transition: box-shadow 0.25s;
+}
+
+.kpi:hover { box-shadow: 0 4px 20px rgba(0,102,204,0.1); }
+
+.kpi-lbl {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.kpi-val {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.kpi-sub {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--muted2);
+}
+
+.kpi.red  { border-top-color: var(--red);   }
+.kpi.red  .kpi-val { color: var(--red); }
+.kpi.grn  { border-top-color: var(--green);  }
+.kpi.grn  .kpi-val { color: var(--green); }
+.kpi.amb  { border-top-color: var(--amber);  }
+.kpi.amb  .kpi-val { color: var(--amber); }
+.kpi.ink  { border-top-color: var(--ink); background:var(--ink); }
+.kpi.ink  .kpi-val { color: white; }
+.kpi.ink  .kpi-lbl { color: rgba(255,255,255,0.5); }
+.kpi.ink  .kpi-sub { color: rgba(255,255,255,0.4); }
+
+/* ── DATA TABLE ── */
+.tbl { width:100%; border-collapse:collapse; }
+
+.tbl th {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 14px;
+  text-align: left;
+  background: var(--bg);
+  border-bottom: 2px solid var(--line);
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.tbl td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  vertical-align: middle;
+}
+
+.tbl tr:hover td { background: var(--blue-lt); }
+
+.tbl .hl-row td {
+  background: var(--blue-lt);
+  border-bottom: 1px solid var(--blue-md);
+  font-weight: 600;
+}
+
+.tm { font-family:var(--mono); }
+.tb { color:var(--blue); font-family:var(--mono); font-weight:600; }
+.tr { color:var(--red); font-family:var(--mono); }
+.tg { color:var(--green); font-family:var(--mono); }
+.ta { color:var(--amber); font-family:var(--mono); }
+.tm2{ color:var(--muted2); }
+
+/* ── CHART WRAP ── */
+.chart-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 22px 24px;
+}
+
+.chart-hdr {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ── PORTER'S FORCES ── */
+.force-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.force-row:last-child { border-bottom: none; }
+
+.force-label {
+  flex-shrink: 0;
+  width: 140px;
+}
+
+.force-name {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.force-level {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.fl-vh { color: var(--red); }
+.fl-h  { color: var(--amber); }
+.fl-m  { color: var(--blue); }
+.fl-l  { color: var(--green); }
+
+.force-meter {
+  flex-shrink: 0;
+  width: 90px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.force-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+}
+
+.force-dot.fill-vh { background: var(--red); border-color: var(--red); }
+.force-dot.fill-h  { background: var(--amber); border-color: var(--amber); }
+.force-dot.fill-m  { background: var(--blue); border-color: var(--blue); }
+.force-dot.fill-l  { background: var(--green); border-color: var(--green); }
+.force-dot.empty   { background: transparent; }
+
+.force-body {
+  flex: 1;
+  font-size: 12px;
+  color: var(--ink3);
+  line-height: 1.65;
+}
+
+/* ── VRIO TABLE ── */
+.vrio-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.vrio-yes { background: var(--green-lt); color: var(--green); border: 1.5px solid #99d9b0; }
+.vrio-no  { background: #ffe8e8; color: var(--red); border: 1.5px solid #ffb3b3; }
+.vrio-part{ background: var(--amber-lt); color: var(--amber); border: 1.5px solid #ffd080; font-size:9px; }
+
+.vrio-outcome {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+}
+
+.out-sca { background: var(--blue-lt); color: var(--blue2); border: 1px solid var(--blue-md); }
+.out-tem { background: var(--amber-lt); color: var(--amber); border: 1px solid #ffd080; }
+.out-par { background: var(--blue-lt); color: var(--blue); border: 1px solid var(--blue-md); font-size:8px; }
+
+/* ── GAP CARDS ── */
+.gap-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+
+.gap-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--red);
+  padding: 18px 20px;
+  transition: transform 0.2s;
+}
+
+.gap-card:hover { transform: translateX(3px); }
+
+.gap-title {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.gap-body { font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+/* ── STRATEGY PILLARS ── */
+.pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+
+.pillar {
+  padding: 26px 24px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.pillar:nth-child(3) { border-right:none; }
+
+.pillar-num {
+  font-family: var(--serif);
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--blue-md);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.pillar-title {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.pillar-body { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+.pillar-evidence {
+  margin-top: 14px;
+  background: var(--blue-lt);
+  border-left: 3px solid var(--blue);
+  padding: 10px 12px;
+  font-size: 11px;
+  color: var(--blue2);
+  line-height: 1.6;
+}
+
+/* ── RECOMMENDATIONS ── */
+.rec-list { display:flex; flex-direction:column; gap:12px; }
+
+.rec-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.rec-item:hover {
+  border-color: var(--blue-md);
+  box-shadow: 0 2px 16px rgba(0,102,204,0.08);
+}
+
+.rec-num {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--blue-md);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 36px;
+}
+
+.rec-content h3 {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.rec-content p { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+.rec-tag {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  background: var(--blue-lt);
+  color: var(--blue2);
+  border: 1px solid var(--blue-md);
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+/* ── CONCLUSION BANNER ── */
+.conclusion-banner {
+  background: var(--ink);
+  padding: 40px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.con-q {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 900;
+  color: white;
+  line-height: 1.3;
+  font-style: italic;
+}
+
+.con-answers { display:flex; flex-direction:column; gap:14px; }
+
+.con-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.con-term {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.con-answer {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.con-probably-not { color: #ff7a5a; }
+.con-potentially  { color: #4dd9a0; }
+
+.con-divider { height:1px; background:rgba(255,255,255,0.1); margin:6px 0; }
+
+/* ── SNAPSHOT STATS ── */
+.snapshot { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--line); overflow:hidden; }
+
+.snap-item {
+  padding: 22px;
+  background: var(--white);
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+
+.snap-item:last-child { border-right:none; }
+
+.snap-val {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.snap-lbl {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── RISK GRID ── */
+.risk-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+.risk-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--red);
+  padding: 18px 20px;
+}
+
+.risk-title {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.risk-badge {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 1px;
+  padding: 2px 7px;
+  background: var(--red-lt);
+  color: var(--red);
+  border: 1px solid #ffccc0;
+  text-transform: uppercase;
+}
+
+.risk-body { font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+/* ── FOOTER ── */
+.foot {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--muted2);
+  margin-top: 14px;
+  letter-spacing: 0.3px;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--blue-md); }
+
+/* ── SEGMENT BARS ── */
+.seg-row { padding:10px 0; border-bottom:1px solid var(--line); }
+.seg-row:last-child { border-bottom:none; }
+.seg-top { display:flex; justify-content:space-between; margin-bottom:7px; }
+.seg-name { font-size:12.5px; color:var(--ink2); font-weight:500; }
+.seg-val  { font-family:var(--mono); font-size:12px; color:var(--ink); }
+.seg-track { height:6px; background:var(--line); }
+.seg-fill { height:100%; width:0; transition:width 1.2s cubic-bezier(.4,0,.2,1); }
+.seg-pct { font-family:var(--mono); font-size:9px; color:var(--muted2); margin-top:4px; }
+
+/* ── STAGGER ANIMATIONS ── */
+.stagger > *:nth-child(1) { animation-delay:0s; }
+.stagger > *:nth-child(2) { animation-delay:0.06s; }
+.stagger > *:nth-child(3) { animation-delay:0.12s; }
+.stagger > *:nth-child(4) { animation-delay:0.18s; }
+.stagger > *:nth-child(5) { animation-delay:0.24s; }
+
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.4s ease both; }
+
+/* ── GDPEST GRID ── */
+.gdpest-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+
+.gdpest-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gdpest-letter {
+  position: absolute;
+  top: -10px; right: -5px;
+  font-family: var(--serif);
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--blue-md);
+  opacity: 0.5;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.gdpest-title {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.gdpest-list { list-style:none; }
+.gdpest-list li {
+  font-size: 12px;
+  color: var(--ink3);
+  padding: 3.5px 0 3.5px 14px;
+  position: relative;
+  line-height: 1.55;
+  border-bottom: 1px dashed var(--line);
+}
+
+.gdpest-list li:last-child { border-bottom:none; }
+.gdpest-list li::before {
+  content:'';
+  position:absolute;
+  left:0; top:10px;
+  width:5px; height:5px;
+  border-radius:50%;
+  background: var(--blue);
+}
+
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="header">
+  <div class="hd-left">
+    <div class="brand-mark">N</div>
+    <div>
+      <div class="company-title">Novo Nordisk</div>
+      <div class="company-sub">CPH: NOVO-B · Pharmaceuticals · Denmark</div>
+    </div>
+    <div class="hd-divider"></div>
+    <div class="hd-meta">
+      BMGT45430 — Business Strategy<br>
+      UCD Dublin · Group 6 · 2026
+    </div>
+  </div>
+  <div class="hd-right">
+    <div class="course-tag">Module: Tedi Skiti</div>
+    <div class="verdict-tag">
+      <strong>Strategic Verdict</strong>
+      Short-term: Probably not.<br>Long-term: Potentially.
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav-strip">
+  <div class="nav-item active"  onclick="go('overview',this)">Overview</div>
+  <div class="nav-item"         onclick="go('strategy',this)">Strategy</div>
+  <div class="nav-item"         onclick="go('financials',this)">Financials</div>
+  <div class="nav-item"         onclick="go('frameworks',this)">GDPEST &amp; Porter's</div>
+  <div class="nav-item"         onclick="go('vrio',this)">VRIO Analysis</div>
+  <div class="nav-item"         onclick="go('gaps',this)">Strategic Gaps</div>
+  <div class="nav-item"         onclick="go('risks',this)">Risks &amp; Recs</div>
+</nav>
+
+<div class="content">
+
+<!-- ════════ TAB 1: OVERVIEW ════════ -->
+<section class="tab-page active" id="tab-overview">
+
+  <div class="hero">
+    <div>
+      <div class="hero-question">Central Strategic Question</div>
+      <div class="hero-title">Can It Sustain Its<br>Competitive Advantage?</div>
+      <div class="hero-sub">
+        Novo Nordisk commands <strong>59.6% of the GLP-1 obesity market</strong> and produces approximately <strong>50% of global insulin</strong>. But semaglutide patent cliffs, intensifying competition from Eli Lilly, and US pricing pressure raise a fundamental question about the durability of its moat.
+      </div>
+    </div>
+    <div class="hero-verdict">
+      <div class="verdict-short">In short-term:</div>
+      <div class="verdict-line">Probably not.</div>
+      <div class="verdict-short" style="margin-top:10px;">In long-term:</div>
+      <div class="verdict-line">Potentially.</div>
+    </div>
+  </div>
+
+  <!-- SNAPSHOT -->
+  <div class="snapshot">
+    <div class="snap-item">
+      <div class="snap-val">1923</div>
+      <div class="snap-lbl">Founded · Denmark</div>
+    </div>
+    <div class="snap-item">
+      <div class="snap-val">170+</div>
+      <div class="snap-lbl">Countries</div>
+    </div>
+    <div class="snap-item">
+      <div class="snap-val">~$600B</div>
+      <div class="snap-lbl">Market Cap</div>
+    </div>
+    <div class="snap-item">
+      <div class="snap-val">45.6M</div>
+      <div class="snap-lbl">Patients Reached Globally</div>
+    </div>
+  </div>
+
+  <div class="g2 mt24">
+    <!-- REVENUE BY SEGMENT -->
+    <div class="chart-card">
+      <div class="chart-hdr">FY2025 Revenue by Segment</div>
+
+      <div class="seg-row">
+        <div class="seg-top">
+          <div class="seg-name">Diabetes Care</div>
+          <div class="seg-val">€27.8B</div>
+        </div>
+        <div class="seg-track"><div class="seg-fill" data-w="67" style="background:var(--blue)"></div></div>
+        <div class="seg-pct">67% of total revenue · Ozempic €17B (41% of sales volume)</div>
+      </div>
+
+      <div class="seg-row">
+        <div class="seg-top">
+          <div class="seg-name">Obesity Care</div>
+          <div class="seg-val">€11.0B</div>
+        </div>
+        <div class="seg-track"><div class="seg-fill" data-w="27" style="background:var(--red)"></div></div>
+        <div class="seg-pct">27% of total revenue · Wegovy launched in 52 countries</div>
+      </div>
+
+      <div class="seg-row">
+        <div class="seg-top">
+          <div class="seg-name">Rare Disease</div>
+          <div class="seg-val">€2.6B</div>
+        </div>
+        <div class="seg-track"><div class="seg-fill" data-w="6" style="background:var(--green)"></div></div>
+        <div class="seg-pct">6% of total revenue · Growth driver in pipeline</div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <canvas id="segDoughnut" height="170"></canvas>
+      </div>
+    </div>
+
+    <!-- GLP-1 MARKET SHARE -->
+    <div class="chart-card">
+      <div class="chart-hdr">GLP-1 Obesity Market Share (Volume) · Strategic Position</div>
+      <canvas id="glpChart" height="170"></canvas>
+
+      <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div style="width:3px;height:3px;background:var(--blue);margin-top:7px;flex-shrink:0;border-radius:50%;"></div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;"><strong style="color:var(--ink2);">GLP-1 Dominance:</strong> 59.6% branded obesity volume share · 45.8% GLP-1 diabetes value share · ~43% of total global GLP-1 volume</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div style="width:3px;height:3px;background:var(--red);margin-top:7px;flex-shrink:0;border-radius:50%;"></div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;"><strong style="color:var(--ink2);">Patent Risk:</strong> Core semaglutide patents: US 2032, Europe 2031, Asia 2026 — near-term international headwind. Formulation patents extend to 2031–34</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div style="width:3px;height:3px;background:var(--amber);margin-top:7px;flex-shrink:0;border-radius:50%;"></div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;"><strong style="color:var(--ink2);">Differentiation:</strong> R&D at 16.8% of revenue sustains the IP moat. Semaglutide: only molecule with FDA-approved CV protection in both obesity AND diabetes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">Sources: Novo Nordisk Annual Report 2025 · Q4 2025 Investor Presentation · IQVIA MAT Nov 2025 · Group 6 — BMGT45430 Business Strategy, UCD Dublin 2026</div>
+
+</section>
+
+<!-- ════════ TAB 2: STRATEGY ════════ -->
+<section class="tab-page" id="tab-strategy">
+
+  <div class="sec-head">
+    <div class="sec-head-num">02</div>
+    <div class="sec-head-text">
+      <h2>Growth Strategy: Deepen Core Markets</h2>
+      <p>Nearly 1bn people live with obesity and around 600M with diabetes — Novo Nordisk has refocused decisively</p>
+    </div>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-num">1</div>
+      <div class="pillar-title">Strategic Focus</div>
+      <div class="pillar-body">Go deeper into obesity and diabetes. Redirect resources to those priorities. Annualised savings of ~DKK 8bn from 2026 directed to these core growth areas.</div>
+      <div class="pillar-evidence">Evidence: c.DKK 8bn annualised savings from 2026 to support obesity and diabetes growth.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">2</div>
+      <div class="pillar-title">Portfolio Innovation</div>
+      <div class="pillar-body">Build a broader obesity and diabetes portfolio. Key assets: Wegovy pill, higher-dose semaglutide, amycretin and CagriSema expanding the therapeutic offering.</div>
+      <div class="pillar-evidence">Evidence: Wegovy pill expanded Novo Nordisk's oral obesity treatment offering in the US and supported its broader portfolio strategy.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">3</div>
+      <div class="pillar-title">Scale &amp; Access</div>
+      <div class="pillar-body">Expand manufacturing and widen access. CAPEX, Athlone facility, and telehealth partnerships improve global reach and patient access.</div>
+      <div class="pillar-evidence">Evidence: 2025 CAPEX DKK 60.1bn · Athlone +€432M · Hims &amp; Hers adds a US direct access route.</div>
+    </div>
+  </div>
+
+  <!-- COMMERCIAL LOGIC -->
+  <div style="background:var(--blue);padding:16px 24px;display:flex;align-items:center;gap:0;overflow:hidden;border:1px solid var(--blue2);">
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:rgba(255,255,255,0.5);text-transform:uppercase;flex-shrink:0;margin-right:20px;">Commercial Logic</div>
+    <div style="display:flex;align-items:center;gap:0;flex-wrap:wrap;flex:1;">
+      <div style="background:rgba(255,255,255,0.12);padding:8px 16px;font-size:11px;color:white;font-family:var(--mono);">Large unmet need</div>
+      <div style="color:rgba(255,255,255,0.4);padding:0 8px;font-size:16px;">▶</div>
+      <div style="background:rgba(255,255,255,0.12);padding:8px 16px;font-size:11px;color:white;font-family:var(--mono);">Focused investment</div>
+      <div style="color:rgba(255,255,255,0.4);padding:0 8px;font-size:16px;">▶</div>
+      <div style="background:rgba(255,255,255,0.12);padding:8px 16px;font-size:11px;color:white;font-family:var(--mono);">More products + access</div>
+      <div style="color:rgba(255,255,255,0.4);padding:0 8px;font-size:16px;">▶</div>
+      <div style="background:rgba(255,255,255,0.2);padding:8px 16px;font-size:11px;color:white;font-family:var(--mono);font-weight:600;">Higher reach &amp; resilience</div>
+    </div>
+  </div>
+
+  <div class="sec-head mt32">
+    <div class="sec-head-num">→</div>
+    <div class="sec-head-text">
+      <h2>Business Model: Four Core Activities</h2>
+      <p>Vertically integrated, capacity-expansion-driven strategy across R&D, manufacturing, commercialisation and distribution</p>
+    </div>
+  </div>
+
+  <div class="g4">
+    <div class="card card-top">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;">01 · R&amp;D &amp; Innovation</div>
+      <div style="font-family:var(--serif);font-size:20px;font-weight:700;color:var(--blue);margin-bottom:6px;">€7.0B</div>
+      <div style="font-family:var(--mono);font-size:9.5px;color:var(--muted2);margin-bottom:12px;">16.8% of sales</div>
+      <div style="font-size:12px;color:var(--ink3);line-height:1.65;">CagriSema ReIMAGINE · Wegovy Pill (FDA Jan 2026) · Amycretin / UBT251 agonist · Oral zenagamtide Phase 2</div>
+    </div>
+    <div class="card card-top">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;">02 · Manufacturing</div>
+      <div style="font-family:var(--serif);font-size:20px;font-weight:700;color:var(--blue);margin-bottom:6px;">€8.18B</div>
+      <div style="font-family:var(--mono);font-size:9.5px;color:var(--muted2);margin-bottom:12px;">CAPEX FY2025</div>
+      <div style="font-size:12px;color:var(--ink3);line-height:1.65;">World's largest insulin + GLP-1 facility · $7.6B US expansion to 2028 · Strategic CDMO partnerships</div>
+    </div>
+    <div class="card card-top">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;">03 · Commercialisation</div>
+      <div style="font-family:var(--serif);font-size:20px;font-weight:700;color:var(--blue);margin-bottom:6px;">€8.6B</div>
+      <div style="font-family:var(--mono);font-size:9.5px;color:var(--muted2);margin-bottom:12px;">S&amp;D costs · 20.8% of revenue</div>
+      <div style="font-size:12px;color:var(--ink3);line-height:1.65;">Ozempic €17B (41% of sales) · B2B + DTP + telehealth · €500M+ marketing in 2024</div>
+    </div>
+    <div class="card card-top">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;">04 · Distribution &amp; Access</div>
+      <div style="font-family:var(--serif);font-size:20px;font-weight:700;color:var(--blue);margin-bottom:6px;">70,000+</div>
+      <div style="font-family:var(--mono);font-size:9.5px;color:var(--muted2);margin-bottom:12px;">Pharmacies · NovoCare® platform</div>
+      <div style="font-size:12px;color:var(--ink3);line-height:1.65;">Wegovy in 52 countries · Retail + telehealth + home delivery · 45.6M patients globally</div>
+    </div>
+  </div>
+
+  <div class="foot mt24">Sources: Novo Nordisk Annual Report 2025 (pp.14–24) · Q4 Investor Presentation 2025 · Porter (1985) · Teece et al. (1997)</div>
+
+</section>
+
+<!-- ════════ TAB 3: FINANCIALS ════════ -->
+<section class="tab-page" id="tab-financials">
+
+  <div class="sec-head">
+    <div class="sec-head-num">03</div>
+    <div class="sec-head-text">
+      <h2>Market Position &amp; Financial Performance</h2>
+      <p>Differentiation strategy — not cost leadership. R&amp;D at 16.8% of revenue sustains the IP moat</p>
+    </div>
+  </div>
+
+  <div class="g5">
+    <div class="kpi">
+      <div class="kpi-lbl">Total Revenue</div>
+      <div class="kpi-val">€41.4B</div>
+      <div class="kpi-sub">+10% CER growth</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Net Profit</div>
+      <div class="kpi-val">€13.7B</div>
+      <div class="kpi-sub">+1% reported</div>
+    </div>
+    <div class="kpi amb">
+      <div class="kpi-lbl">Operating Margin</div>
+      <div class="kpi-val">41.3%</div>
+      <div class="kpi-sub">Branded pharma benchmark</div>
+    </div>
+    <div class="kpi grn">
+      <div class="kpi-lbl">R&amp;D / Revenue</div>
+      <div class="kpi-val">16.8%</div>
+      <div class="kpi-sub">€6.96B invested</div>
+    </div>
+    <div class="kpi ink">
+      <div class="kpi-lbl">Free Cash Flow</div>
+      <div class="kpi-val">€3.8B</div>
+      <div class="kpi-sub">Strong generation</div>
+    </div>
+  </div>
+
+  <div class="g2 mt24">
+    <div class="chart-card">
+      <div class="chart-hdr">Revenue &amp; GLP-1 Market Trajectory (EUR Billion)</div>
+      <canvas id="revChart" height="220"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-hdr">Capital Allocation — FY2025</div>
+      <canvas id="capChart" height="220"></canvas>
+    </div>
+  </div>
+
+  <div class="sec-head mt32">
+    <div class="sec-head-num">→</div>
+    <div class="sec-head-text"><h2>Strategic Read</h2></div>
+  </div>
+
+  <div class="g3">
+    <div class="card card-top">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">Differentiator Profile</div>
+      <div style="font-size:12.5px;color:var(--ink3);line-height:1.7;">Differentiation strategy — not cost leadership. R&D at 16.8% of revenue sustains the IP moat. Invests €6.96B annually to maintain therapeutic edge.</div>
+    </div>
+    <div class="card card-top-red">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--red);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">GLP-1 Dominance</div>
+      <div style="font-size:12.5px;color:var(--ink3);line-height:1.7;">59.6% branded obesity volume share · 45.8% GLP-1 diabetes value share · Approx. 43% of total global GLP-1 volume across all markets.</div>
+    </div>
+    <div class="card card-top-amber">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--amber);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">Patent Protection</div>
+      <div style="font-size:12.5px;color:var(--ink3);line-height:1.7;">Core semaglutide patents: US 2032, Europe 2031, Asia 2026. Near-term international headwind. Formulation patents extend to 2031–34.</div>
+    </div>
+  </div>
+
+  <div class="foot">Sources: Novo Nordisk Annual Report 2025 (pp.14–25) · Q4 2025 Investor Presentation · IQVIA MAT Nov 2025 · EUR conversion: 7.46 DKK/EUR</div>
+
+</section>
+
+<!-- ════════ TAB 4: FRAMEWORKS ════════ -->
+<section class="tab-page" id="tab-frameworks">
+
+  <div class="sec-head">
+    <div class="sec-head-num">04</div>
+    <div class="sec-head-text">
+      <h2>GDPEST Analysis</h2>
+      <p>Macro-environmental forces shaping Novo Nordisk's strategic landscape</p>
+    </div>
+  </div>
+
+  <div class="gdpest-grid">
+    <div class="gdpest-card">
+      <div class="gdpest-letter">G</div>
+      <div class="gdpest-title">Government</div>
+      <ul class="gdpest-list">
+        <li>Stringent regulations from FDA and EMA</li>
+        <li>Low rate of new drug approvals</li>
+        <li>US IRA (Inflation Reduction Act)</li>
+      </ul>
+    </div>
+    <div class="gdpest-card">
+      <div class="gdpest-letter">D</div>
+      <div class="gdpest-title">Demographics</div>
+      <ul class="gdpest-list">
+        <li>537M people with diabetes globally</li>
+        <li>Sales (2024): US 55%, EU 20–25%</li>
+        <li>Customer base — diabetes/obesity leading to CVD</li>
+      </ul>
+    </div>
+    <div class="gdpest-card">
+      <div class="gdpest-letter">P</div>
+      <div class="gdpest-title">Political / Legal</div>
+      <ul class="gdpest-list">
+        <li>MFN — Most Favoured Nation strategy (US)</li>
+        <li>100% tariff threat on pharmaceutical imports</li>
+        <li>'Trade Policy Risk' for business expansion</li>
+      </ul>
+    </div>
+    <div class="gdpest-card">
+      <div class="gdpest-letter">E</div>
+      <div class="gdpest-title">Economy</div>
+      <ul class="gdpest-list">
+        <li>10% growth in sales with GLP-1 &amp; obesity drugs</li>
+        <li>2026 outlook — decline in sales by 5–13%</li>
+        <li>Patent expiration — semaglutide &amp; rising competition</li>
+      </ul>
+    </div>
+    <div class="gdpest-card">
+      <div class="gdpest-letter">S</div>
+      <div class="gdpest-title">Social</div>
+      <ul class="gdpest-list">
+        <li>Inequality in access to GLP-1 drugs globally</li>
+        <li>Ethical concerns about treating obesity with drugs</li>
+        <li>Shifting perception of obesity as chronic disease</li>
+      </ul>
+    </div>
+    <div class="gdpest-card">
+      <div class="gdpest-letter">T</div>
+      <div class="gdpest-title">Technology</div>
+      <ul class="gdpest-list">
+        <li>AI/ML integration: drug discovery &amp; manufacturing</li>
+        <li>Strategic partnership with OpenAI</li>
+        <li>Digital health &amp; telehealth expanding access</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-head mt32">
+    <div class="sec-head-num">05</div>
+    <div class="sec-head-text">
+      <h2>Porter's Five Forces</h2>
+      <p>Structural industry analysis — competitive intensity assessment</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="force-row">
+      <div class="force-label">
+        <div class="force-name">Rivalry</div>
+        <div class="force-level fl-vh">Very High</div>
+      </div>
+      <div class="force-meter">
+        <div class="force-dot fill-vh"></div>
+        <div class="force-dot fill-vh"></div>
+        <div class="force-dot fill-vh"></div>
+        <div class="force-dot fill-vh"></div>
+        <div class="force-dot fill-vh"></div>
+      </div>
+      <div class="force-body">Eli Lilly's Tirzepatide (Zepbound) achieves 20% efficacy vs. Wegovy's 14%. Eli Lilly's oral Orforglipron approved in the US — directly competing with Novo Nordisk's oral Wegovy. Next-generation CagriSema failed to meet goals, causing ~15% stock decline.</div>
+    </div>
+    <div class="force-row">
+      <div class="force-label">
+        <div class="force-name">Substitutes</div>
+        <div class="force-level fl-h">High</div>
+      </div>
+      <div class="force-meter">
+        <div class="force-dot fill-h"></div>
+        <div class="force-dot fill-h"></div>
+        <div class="force-dot fill-h"></div>
+        <div class="force-dot fill-h"></div>
+        <div class="force-dot empty"></div>
+      </div>
+      <div class="force-body">Semaglutide patent expiration — risk of biosimilars entering market from 2026. Eli Lilly's oral Orforglipron has hit the markets &amp; competes directly with Novo Nordisk's Wegovy offering.</div>
+    </div>
+    <div class="force-row">
+      <div class="force-label">
+        <div class="force-name">Buyers</div>
+        <div class="force-level fl-h">High</div>
+      </div>
+      <div class="force-meter">
+        <div class="force-dot fill-h"></div>
+        <div class="force-dot fill-h"></div>
+        <div class="force-dot fill-h"></div>
+        <div class="force-dot fill-h"></div>
+        <div class="force-dot empty"></div>
+      </div>
+      <div class="force-body">Buyers — Government, Insurers, Pharmacies. US Inflation Reduction Act leverages buyers: Wegovy pricing cut ~71% from $959 to $274/month. Payer pressure mounting on all GLP-1 pricing.</div>
+    </div>
+    <div class="force-row">
+      <div class="force-label">
+        <div class="force-name">New Entrants</div>
+        <div class="force-level fl-m">Moderate</div>
+      </div>
+      <div class="force-meter">
+        <div class="force-dot fill-m"></div>
+        <div class="force-dot fill-m"></div>
+        <div class="force-dot fill-m"></div>
+        <div class="force-dot empty"></div>
+        <div class="force-dot empty"></div>
+      </div>
+      <div class="force-body">Drug development averages 10–15 years and is highly expensive. Novo Nordisk owns one of the largest insulin &amp; peptides manufacturing sites. However semaglutide patent expiration may increase this risk for biotech firms.</div>
+    </div>
+    <div class="force-row">
+      <div class="force-label">
+        <div class="force-name">Suppliers</div>
+        <div class="force-level fl-l">Low</div>
+      </div>
+      <div class="force-meter">
+        <div class="force-dot fill-l"></div>
+        <div class="force-dot empty"></div>
+        <div class="force-dot empty"></div>
+        <div class="force-dot empty"></div>
+        <div class="force-dot empty"></div>
+      </div>
+      <div class="force-body">Novo Nordisk's own production facility (Vertical API Integration) reduces dependency on outsiders significantly. Strict GMP &amp; quality standards leave very few supplier choices, giving Novo Nordisk the bargaining leverage.</div>
+    </div>
+  </div>
+
+  <div class="foot">Sources: PortersFiveForce.com · Forbes (2026) · Grand View Research — Semaglutide Market: Navigating the Patent Cliff</div>
+
+</section>
+
+<!-- ════════ TAB 5: VRIO ════════ -->
+<section class="tab-page" id="tab-vrio">
+
+  <div class="sec-head">
+    <div class="sec-head-num">06</div>
+    <div class="sec-head-text">
+      <h2>VRIO Analysis</h2>
+      <p>Assessing which resources generate sustainable competitive advantage</p>
+    </div>
+  </div>
+
+  <div class="card" style="overflow-x:auto;">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th style="width:200px;">Resource / Capability</th>
+          <th style="text-align:center;">Valuable</th>
+          <th style="text-align:center;">Rare</th>
+          <th style="text-align:center;">Inimitable</th>
+          <th style="text-align:center;">Organised</th>
+          <th>Strategic Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>R&amp;D Capabilities &amp; Pipeline</strong></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td><span class="vrio-outcome out-sca">Sustained Competitive Advantage</span></td>
+        </tr>
+        <tr>
+          <td><strong>Manufacturing &amp; Infrastructure</strong></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-part">~</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-part">~</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td><span class="vrio-outcome out-par">Temporary / Partial Advantage</span></td>
+        </tr>
+        <tr>
+          <td><strong>Patent &amp; IP Portfolio</strong></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-part">~</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td><span class="vrio-outcome out-par">Temporary / Partial Advantage</span></td>
+        </tr>
+        <tr class="hl-row">
+          <td><strong>Brand</strong></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td><span class="vrio-outcome out-sca">Sustained Competitive Advantage</span></td>
+        </tr>
+        <tr class="hl-row">
+          <td><strong>Management</strong></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td><span class="vrio-outcome out-sca">Sustained Competitive Advantage</span></td>
+        </tr>
+        <tr>
+          <td><strong>Financials</strong></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-no">✗</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-no">✗</span></td>
+          <td style="text-align:center;"><span class="vrio-icon vrio-yes">✓</span></td>
+          <td><span class="vrio-outcome out-tem">Competitive Parity</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="g3 mt24">
+    <div class="card card-top">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">Sustained Advantage (3)</div>
+      <div style="font-size:12.5px;color:var(--ink3);line-height:1.7;">R&amp;D Capabilities, Brand, and Management all score full VRIO — these are Novo Nordisk's deepest, hardest-to-replicate competitive resources.</div>
+    </div>
+    <div class="card card-top-amber">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--amber);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">Partial Advantage (2)</div>
+      <div style="font-size:12.5px;color:var(--ink3);line-height:1.7;">Manufacturing &amp; IP score partial on Rare/Inimitable — both are valuable but face erosion risk as scale requirements grow and patents expire.</div>
+    </div>
+    <div class="card card-top-red">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--red);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">Competitive Parity (1)</div>
+      <div style="font-size:12.5px;color:var(--ink3);line-height:1.7;">Financials are strong but not rare or inimitable — peers like Eli Lilly and AstraZeneca command comparable financial firepower, limiting this as a differentiator.</div>
+    </div>
+  </div>
+
+  <div class="foot">Sources: Novo Nordisk Annual Report 2024 · R&D Pipeline, Patents &amp; Financial Performance</div>
+
+</section>
+
+<!-- ════════ TAB 6: GAPS ════════ -->
+<section class="tab-page" id="tab-gaps">
+
+  <div class="sec-head">
+    <div class="sec-head-num">07</div>
+    <div class="sec-head-text">
+      <h2>Strategic Gaps</h2>
+      <p>Major gap: dependence on a single product — over 70% of revenue is tied to semaglutide</p>
+    </div>
+  </div>
+
+  <div style="background:var(--red);padding:14px 24px;margin-bottom:20px;display:flex;align-items:center;gap:16px;">
+    <div style="font-size:20px;">⚠</div>
+    <div style="font-family:var(--serif);font-size:15px;font-weight:700;color:white;line-height:1.4;">Major strategic gap: dependence on a single product (Semaglutide) — over 70% of company's revenue is tied to it</div>
+  </div>
+
+  <div class="gap-grid">
+    <div class="gap-card">
+      <div class="gap-title">Dependence on Single Platform</div>
+      <div class="gap-body">Heavy dependence on semaglutide creates limited diversification and single product risk. Any clinical setback, pricing pressure, or generic entry directly threatens the core revenue base.</div>
+    </div>
+    <div class="gap-card">
+      <div class="gap-title">Patent Cliff</div>
+      <div class="gap-body">Patent expiry in India &amp; China starting 2026, later in 2031–2032 in US/EU. Risk of price erosion, opening for generics, and significant decrease in market share across key geographies.</div>
+    </div>
+    <div class="gap-card">
+      <div class="gap-title">Pipeline Timing Gap</div>
+      <div class="gap-body">Next-generation products can either mature late or fail to perform. This creates a potential market gap between major exclusivity losses and the next blockbuster becoming commercially viable.</div>
+    </div>
+    <div class="gap-card" style="border-left-color:var(--amber);">
+      <div class="gap-title">Competitive Pressure</div>
+      <div class="gap-body">Eli Lilly and other pharma companies are developing combination incretins and oral options, directly diminishing Novo Nordisk's product differentiation and market positioning.</div>
+    </div>
+    <div class="gap-card" style="border-left-color:var(--amber);">
+      <div class="gap-title">Pricing &amp; Access</div>
+      <div class="gap-body">Premium pricing and margins threatened by US payer review, policy intervention and reimbursement restrictions. Wegovy already cut 71% from $959 to $274/month in the US.</div>
+    </div>
+    <div class="gap-card" style="border-left-color:var(--amber);">
+      <div class="gap-title">Supply Leakage</div>
+      <div class="gap-body">Parallel channels and local generics weaken market exclusivity and brand control. Compounded semaglutide has already created an unregulated parallel market in the US.</div>
+    </div>
+  </div>
+
+  <div class="chart-card mt24">
+    <div class="chart-hdr">How Current Leadership Becomes Durable Advantage — Strategic Framework</div>
+    <div style="display:flex;align-items:stretch;gap:0;border:1px solid var(--line);overflow:hidden;">
+      <div style="flex:1;padding:20px;background:var(--blue-lt);border-right:1px solid var(--line);">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;margin-bottom:12px;">1. Current Position</div>
+        <div style="font-size:12px;color:var(--ink3);line-height:1.7;">59.6% obesity volume share · 45.8% GLP-1 diabetes value share · Semaglutide drives vast majority of revenue</div>
+      </div>
+      <div style="display:flex;align-items:center;padding:0 8px;background:var(--bg);color:var(--blue);font-size:20px;">▶</div>
+      <div style="flex:1.4;padding:20px;border-right:1px solid var(--line);">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;margin-bottom:12px;">2. Reinforcement Actions</div>
+        <div style="font-size:12px;color:var(--ink3);line-height:1.7;"><strong>Portfolio depth:</strong> Wegovy pill, CagriSema, amycretin<br><strong>Supply scale:</strong> DKK 60.1bn CAPEX + Athlone oral GLP-1<br><strong>Patient access:</strong> NovoCare, telehealth, Hims &amp; Hers</div>
+      </div>
+      <div style="display:flex;align-items:center;padding:0 8px;background:var(--bg);color:var(--blue);font-size:20px;">▶</div>
+      <div style="flex:1;padding:20px;background:var(--blue);color:white;">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:12px;">3. Enduring Edge</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.85);line-height:1.7;"><strong style="color:white;">Portfolio + Supply + Access</strong><br>The advantage can endure, but only if Novo keeps renewing it faster than these pressures erode it.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">Sources: AInvest (2026) · Columbia STLR (2024) · Reuters (2024, 2026) · Novo Nordisk Annual Report 2025 · MarketWatch / TD Cowen (2026)</div>
+
+</section>
+
+<!-- ════════ TAB 7: RISKS & RECS ════════ -->
+<section class="tab-page" id="tab-risks">
+
+  <div class="sec-head">
+    <div class="sec-head-num">08</div>
+    <div class="sec-head-text">
+      <h2>Strategic Risks</h2>
+      <p>Four critical risk areas requiring strategic responses</p>
+    </div>
+  </div>
+
+  <div class="risk-grid">
+    <div class="risk-card">
+      <div class="risk-title">REDEFINE 4 Impact <span class="risk-badge">Pricing Power</span></div>
+      <div class="risk-body">CagriSema's REDEFINE 4 trial underperformance weakens Novo Nordisk's superiority narrative against Eli Lilly. Reduces pricing power and creates uncertainty in next-generation GLP-1 competitive positioning.</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">Patent Cliffs — 8 Markets <span class="risk-badge">Market Share</span></div>
+      <div class="risk-body">Semaglutide patent expiry starting in China, India, Canada, UAE and other markets from 2026. Creates immediate risk of biosimilar entry, price erosion, and structural loss of market share in high-growth geographies.</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">TrumpRx &amp; Medicare <span class="risk-badge">Policy Risk</span></div>
+      <div class="risk-body">US MFN executive order and Medicare negotiations create a binary choice: pay billions in tariffs OR join TrumpRx pricing framework. Either path materially threatens US profitability which represents ~55% of sales.</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">Portfolio Concentration <span class="risk-badge">Strategic Risk</span></div>
+      <div class="risk-body">$5B investment in Akero Therapeutics signals awareness of the single-platform risk. However, diversification timelines are long and the pipeline gap between semaglutide exclusivity loss and next asset remains exposed.</div>
+    </div>
+  </div>
+
+  <div class="sec-head mt32">
+    <div class="sec-head-num">09</div>
+    <div class="sec-head-text">
+      <h2>Strategic Recommendations</h2>
+      <p>Four evidence-based strategic responses to identified gaps and risks</p>
+    </div>
+  </div>
+
+  <div class="rec-list">
+    <div class="rec-item">
+      <div class="rec-num">1</div>
+      <div class="rec-content">
+        <div class="rec-tag">Brand Strategy</div>
+        <h3>Rebrand Obesity Portfolio as Multi-Organ Survival Therapy</h3>
+        <p>Leverage SELECT 4 and FLOW trial data to reframe semaglutide from a weight-loss drug to a cardiovascular and multi-organ survival medicine. This clinical repositioning creates reimbursement leverage, reduces GLP-1 substitutability, and justifies premium pricing beyond obesity indication.</p>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num">2</div>
+      <div class="rec-content">
+        <div class="rec-tag">Pipeline Priority</div>
+        <h3>Amycretin: Top Priority for 2027</h3>
+        <p>Accelerate amycretin development as the post-semaglutide flagship. Early efficacy data suggests superior weight-loss outcomes vs. current GLP-1 monotherapies. Fast-tracking regulatory approval establishes the next IP cycle before the 2031–32 patent cliff materialises in US/EU markets.</p>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num">3</div>
+      <div class="rec-content">
+        <div class="rec-tag">Go-to-Market</div>
+        <h3>Establish Strong D2C Platform &amp; Increase Switching Costs</h3>
+        <p>Scale NovoCare® into a full direct-to-patient ecosystem integrating AI-powered personalisation (OpenAI partnership), continuous monitoring, and adherence tools. High switching costs through data lock-in, clinical familiarity, and integrated care pathways reduce vulnerability to generic substitution.</p>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num">4</div>
+      <div class="rec-content">
+        <div class="rec-tag">IP Defence</div>
+        <h3>Authorised Generics Defence &amp; Volume Market Strategy (US)</h3>
+        <p>Launch authorised generics of semaglutide ahead of patent expiry to capture the volume market while protecting branded premium revenue. Paired with a tiered pricing strategy in the US, this defends market share post-exclusivity and prevents Eli Lilly from capturing the mass-market opportunity.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="conclusion-banner">
+    <div>
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:12px;">10 · Conclusion</div>
+      <div class="con-q">"Can It Sustain Its Competitive Advantage?"</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:14px;line-height:1.7;max-width:420px;">The advantage can endure — but only if Novo Nordisk keeps renewing it faster than competitive pressure, patent cliffs, and pricing headwinds erode it. The moat is real but not permanent.</div>
+    </div>
+    <div class="con-answers">
+      <div class="con-item">
+        <div class="con-term">Short-term</div>
+        <div class="con-divider" style="flex:1;height:1px;background:rgba(255,255,255,0.1);"></div>
+        <div class="con-answer con-probably-not">Probably not.</div>
+      </div>
+      <div class="con-item">
+        <div class="con-term">Long-term</div>
+        <div class="con-divider" style="flex:1;height:1px;background:rgba(255,255,255,0.1);"></div>
+        <div class="con-answer con-potentially">Potentially.</div>
+      </div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:1.5px;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:6px;">Group 6 — BMGT45430 Business Strategy</div>
+        <div style="font-size:11.5px;color:rgba(255,255,255,0.5);">Anusree · Deepak · Huang Xinzhi<br>Lloyd · Prism · Uzma</div>
+        <div style="font-family:var(--mono);font-size:9px;color:rgba(255,255,255,0.3);margin-top:4px;">UCD Dublin · Module Coordinator: Tedi Skiti · 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">Sources: BioSpace (2026) · FDA (2026) · Asia IP (2026) · The White House (2026) · CMS (2026) · Akero Investor Relations (2026) · Oxford Academic (2026) · NEJM (2025)</div>
+
+</section>
+
+</div><!-- .content -->
+
+<script>
+/* ── TAB SWITCHING ── */
+function go(id, el) {
+  document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+  if (id === 'financials') initFinCharts();
+  if (id === 'overview')   animateBars();
+}
+
+/* ── CHART DEFAULTS ── */
+Chart.defaults.color = '#6b778d';
+Chart.defaults.borderColor = 'rgba(0,102,204,0.08)';
+Chart.defaults.font.family = "'Sora', sans-serif";
+Chart.defaults.font.size = 11;
+
+/* ── SEGMENT BARS ANIMATION ── */
+function animateBars() {
+  document.querySelectorAll('.seg-fill').forEach(el => {
+    const w = el.getAttribute('data-w');
+    setTimeout(() => { el.style.width = w + '%'; }, 300);
+  });
+}
+animateBars();
+
+/* ── SEGMENT DOUGHNUT ── */
+(function(){
+  const ctx = document.getElementById('segDoughnut')?.getContext('2d');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Diabetes Care €27.8B', 'Obesity Care €11.0B', 'Rare Disease €2.6B'],
+      datasets: [{
+        data: [27.8, 11.0, 2.6],
+        backgroundColor: ['rgba(0,102,204,0.75)', 'rgba(204,34,0,0.7)', 'rgba(0,102,51,0.7)'],
+        borderColor: ['#0066CC', '#CC2200', '#006633'],
+        borderWidth: 2,
+        hoverOffset: 8,
+      }]
+    },
+    options: {
+      responsive: true,
+      cutout: '62%',
+      plugins: {
+        legend: { position:'bottom', labels:{ padding:16, font:{size:11} } },
+        tooltip: { callbacks:{ label: c => ` €${c.raw}B` } }
+      }
+    }
+  });
+})();
+
+/* ── GLP-1 MARKET SHARE ── */
+(function(){
+  const ctx = document.getElementById('glpChart')?.getContext('2d');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Novo Nordisk 59.6%', 'Eli Lilly 33.0%', 'Others 7.4%'],
+      datasets: [{
+        data: [59.6, 33.0, 7.4],
+        backgroundColor: ['rgba(0,102,204,0.8)', 'rgba(204,34,0,0.65)', 'rgba(180,180,180,0.4)'],
+        borderColor: ['#0066CC', '#CC2200', '#ccc'],
+        borderWidth: 2,
+        hoverOffset: 8,
+      }]
+    },
+    options: {
+      responsive: true,
+      cutout: '58%',
+      plugins: {
+        legend: { position:'bottom', labels:{ padding:16, font:{size:11} } },
+        tooltip: { callbacks:{ label: c => ` ${c.raw}%` } }
+      }
+    }
+  });
+})();
+
+/* ── FINANCIALS CHARTS ── */
+let finDone = false;
+function initFinCharts() {
+  if (finDone) return; finDone = true;
+
+  const rCtx = document.getElementById('revChart')?.getContext('2d');
+  if (rCtx) {
+    new Chart(rCtx, {
+      type: 'line',
+      data: {
+        labels: ['2020','2021','2022','2023','2024','2025','2026E'],
+        datasets: [
+          {
+            label: 'Total Revenue (EUR B)',
+            data: [19.3, 22.1, 27.0, 33.7, 39.2, 41.4, 39.0],
+            borderColor: '#0066CC',
+            backgroundColor: 'rgba(0,102,204,0.07)',
+            tension: 0.4, pointRadius: 5,
+            pointBackgroundColor: '#0066CC',
+            fill: true,
+          },
+          {
+            label: 'Obesity Care (EUR B)',
+            data: [0.2, 0.6, 1.9, 5.1, 9.3, 11.0, 10.5],
+            borderColor: '#CC2200',
+            backgroundColor: 'rgba(204,34,0,0.05)',
+            tension: 0.4, pointRadius: 5,
+            pointBackgroundColor: '#CC2200',
+            fill: false,
+          }
+        ]
+      },
+      options: {
+        responsive:true,
+        plugins:{ legend:{ position:'bottom', labels:{ padding:14 } } },
+        scales:{
+          y:{ grid:{color:'rgba(0,102,204,0.06)'}, ticks:{ callback: v=>'€'+v+'B' } },
+          x:{ grid:{display:false} }
+        }
+      }
+    });
+  }
+
+  const cCtx = document.getElementById('capChart')?.getContext('2d');
+  if (cCtx) {
+    new Chart(cCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Oper. Profit 41.3%','S&D 20.8%','COGS 19.0%','R&D 16.8%','Admin 2.1%'],
+        datasets: [{
+          data: [41.3, 20.8, 19.0, 16.8, 2.1],
+          backgroundColor: [
+            'rgba(0,102,204,0.8)',
+            'rgba(204,119,0,0.7)',
+            'rgba(180,180,180,0.5)',
+            'rgba(0,102,51,0.7)',
+            'rgba(120,120,120,0.4)',
+          ],
+          borderColor: ['#0066CC','#cc7700','#aaa','#006633','#888'],
+          borderWidth: 2,
+          hoverOffset: 8,
+        }]
+      },
+      options: {
+        responsive:true,
+        cutout:'55%',
+        plugins:{ legend:{ position:'bottom', labels:{ padding:12, font:{size:10} } } }
+      }
+    });
+  }
+}
+</script>
+</body>
+</html>
